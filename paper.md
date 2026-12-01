@@ -46,7 +46,7 @@ bibliography: paper.bib
 
 # Summary
 
-SALOME [^1] is an open-source platform that offers researchers and engineers a comprehensive environment for numerical simulation pre- and post-processing tasks. Primarily developed by the French Alternative Energies and Atomic Energy Commission (CEA) and Électricité de France (EDF), SALOME is composed of different modules that provide: Computer Aided Design (CAD), meshing, mesh adaptation, data visualization, calculation supervision, and uncertainty quantification services. It supports complete computational workflows across a wide range of scientific and engineering domains, including computational fluid dynamics (CFD), structural mechanics, thermal analysis, and multiphysics coupling. Users can interact with these modules either through an intuitive graphical user interface (GUI) or through Python scripts, with full interoperability between both modes of operation. This dual-interface approach improves accessibility for novice users while providing flexibility for advanced practitioners, and enables efficient automation of complex workflows. A key feature of SALOME is its extensibility, allowing researchers and software developers to construct domain-specific applications by assembling and customizing its modules. This capability facilitates the development of tailored solutions for particular numerical simulation challenges, such as SALOME_CFD [@salomecfd] for fluid dynamics, SALOME_MECA [@AsterAster] for structural mechanics, and other domain-specific platforms that integrate custom solvers, visualization pipelines, or coupling strategies.
+SALOME[^1] is an open-source platform that offers researchers and engineers a comprehensive environment for numerical simulation pre- and post-processing tasks. Primarily developed by the French Alternative Energies and Atomic Energy Commission (CEA) and Électricité de France (EDF), SALOME is composed of different modules that provide Computer Aided Design (CAD), meshing, mesh adaptation, data visualization, calculation supervision, and uncertainty quantification services. It supports complete computational workflows across a wide range of scientific and engineering domains, including computational fluid dynamics (CFD), structural mechanics, thermal analysis, and multiphysics coupling. Users can interact with these modules either through an intuitive graphical user interface (GUI) or through Python scripts, with full interoperability between both modes of operation. This dual-interface approach improves accessibility for novice users while providing flexibility for advanced practitioners, and enables efficient automation of complex workflows. A key feature of SALOME is its extensibility, allowing researchers and software developers to construct domain-specific applications by assembling and customizing its modules. This capability facilitates the development of tailored solutions for particular numerical simulation challenges, such as SALOME_CFD [@salomecfd] for fluid dynamics, SALOME_MECA [@AsterAster] for structural mechanics, and other domain-specific platforms that integrate custom solvers, visualization pipelines, or coupling strategies.
 
 [^1]: SALOME stands for *Simulation numérique par Architecture Logicielle en Open source et à Méthodologie d'Évolution*, which translates to *Numerical Simulation using Open Source Software Architecture with Evolutionary Methodology*.
 
@@ -68,32 +68,32 @@ This modularity is a deliberate design choice in SALOME over a monolithic, singl
 
 Beyond integrating its core modules, this architecture allows developers to extend SALOME by creating custom modules and integrating external simulation tools without modifying its core components. To facilitate the development of new modules, SALOME provides PYHELLO, an example module implemented in Python that demonstrates how to develop and integrate additional functionalities using the services provided by KERNEL and GUI. PYHELLO serves as a practical starting point for developers wishing to create their own modules. A corresponding HELLO example is also available in C++.
 
-This extensibility has been successfully demonstrated through several domain-specific applications built upon SALOME. A list of these applications is given in section [Research Impact Statement](#research-impact-statement). These applications illustrate how SALOME's existing capabilities can be combined with specialized solvers and custom functionalities to develop tailored numerical simulation environments. 
+This extensibility has been successfully demonstrated through several domain-specific applications built upon SALOME. A list of these applications is given in the [Research Impact Statement section](#research-impact-statement). These applications illustrate how SALOME's existing capabilities can be combined with specialized solvers and custom functionalities to develop tailored numerical simulation environments. 
 
 The following subsections describe the main modules and capabilities provided by the SALOME platform.
 
 ## CAD
 
-**SHAPER** and **GEOM** modules provide CAD capabilities built on top of [@occ]. While GEOM focuses on procedural, scripting-oriented geometry creation, SHAPER offers a modern, parametric, feature-based GUI. Key functionalities include:
+**SHAPER** and **GEOM** modules provide CAD capabilities built on top of Open Cascade [@occ]. While GEOM focuses on procedural, scripting-oriented geometry creation, SHAPER offers a modern, parametric, feature-based GUI. Key functionalities include:
 
-- Interactive or Python-scripted creation of complex geometries.
+- Interactive or Python-scripted creation of complex geometries
 
 ![Left: magnet system of a nuclear fusion synchrotron (tokamak) geometry detailed in GEOM, from [@tactics], right: complex geometry detailed with SHAPER.\label{fig:example1}](./images/shaper_geom.png)
 
-- Import/export for standard CAD formats (e.g., XAO, STEP, IGES, STL) to ensure interoperability.
-- Advanced geometry cleaning, healing, and Boolean operations.
-- Parametric modeling for easy geometry updates and parametric studies.
+- Import/export for standard CAD formats (e.g., XAO, STEP, IGES, STL) to ensure interoperability
+- Advanced geometry cleaning, healing, and Boolean operations
+- Parametric modeling for easy geometry updates and parametric studies
 
 Figure \ref{fig:example1} displays industrial geometries generated by these modules, including a tokamak component constructed in GEOM and complex CAD in SHAPER.
 
 ## Mesh
 
-**SMESH** is the meshing module of SALOME designed to produce meshes suitable for numerical simulation. For mesh generation, SMESH incorporates SALOME's in-house meshing algorithms, alongside open-source ones from Gmsh [@geuzaine2009gmsh] and NETGEN [@schoberl1997netgen], and commercial ones (MeshGems) from [@ds3]. SMESH provides:
+**SMESH** is the meshing module of SALOME designed to produce meshes suitable for numerical simulation. For mesh generation, SMESH incorporates SALOME's in-house meshing algorithms, alongside open-source ones from Gmsh [@geuzaine2009gmsh] and NETGEN [@schoberl1997netgen], and commercial ones (MeshGems) from Spatial [@ds3]. SMESH provides:
 
-- High-quality 0D–3D mesh generation, including high-order elements.
-- Diverse element types (hexahedral, tetrahedral, polyhedral) and hybrid meshes.
-- Algorithm mixing for versatile handling of complex geometry.
-- Quality analysis, automatic correction, and extensive format support (e.g., MED, CGNS).
+- High-quality 0D–3D mesh generation, including high-order elements
+- Diverse element types (hexahedral, tetrahedral, polyhedral) and hybrid meshes
+- Algorithm mixing for versatile handling of complex geometry
+- Quality analysis, automatic correction, and extensive format support (e.g., MED, CGNS)
 
 ![Left: hybrid mesh of a nuclear reactor component, from [@bottcher2024cfd], right: hexahedral-core mesh.\label{fig:example2}](./images/smesh-new.png)
 
@@ -130,10 +130,10 @@ Figure \ref{fig:example2} illustrates SMESH's interoperability, combining algori
 SALOME is widely used in academia and industry, supporting research and development across multiple engineering disciplines. Below is a non-exhaustive list of recent solvers and platforms that integrate SALOME:
 
 - [code_aster](https://code-aster.org/): state-of-the-art finite element solver for mechanics, relying on SALOME for geometry, meshing, and post-processing via SALOME_MECA [@AsterAster].
-- [code_saturne](https://www.code-saturne.org): [@codesaturn] a parallel finite-volume CFD solver integrated into SALOME_CFD [@salomecfd].
+- [code_saturne](https://www.code-saturne.org) [@codesaturn]: a parallel finite-volume CFD solver integrated into SALOME_CFD [@salomecfd].
 - [Kratos Multiphysics](https://kratosmultiphysics.github.io/Kratos/): a parallel, multi-disciplinary FEM framework [@kartos] ported to SALOME [@kartosplugin].
 - [AZTLAN platform](https://inis.iaea.org/search/searchsinglerecord.aspx?recordsFor=SingleRecord&RN=46065134): a Mexican platform for nuclear reactor analysis and design [@torres2015aztlan].
-- DRAGON5/DONJON5: [@hebert2013dragon5] platforms for fission reactor simulation, including space applications, integrated into SALOME[@hebert2014integration].
+- DRAGON5/DONJON5 [@hebert2013dragon5]: platforms for fission reactor simulation, including space applications, integrated into SALOME [@hebert2014integration].
 - ALAMOS: a geometry and meshing tool for neutron physics in nuclear reactors [@tomatis2022overview]. 
 - SMARDDA: a plasma–surface interaction module for tokamak design using SALOME for GUI, CAD, meshing, and visualization [@kos2019smiter]. 
 - McCAD: a geometry conversion tool for Monte Carlo simulations that uses SALOME for CAD manipulation and material assignment [@jne4020031].
